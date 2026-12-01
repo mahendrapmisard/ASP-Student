@@ -18,24 +18,26 @@ builder.Services.AddOpenApi();
 
 
 
-//builder.Services.AddEndpointsApiExplorer();
-//builder.Services.AddSwaggerGen();
+builder.Services.AddEndpointsApiExplorer();
+//builder.Services.;
 
 var app = builder.Build();
 
 
-//app.UseMiddleware((HttpContext context, RequestDelegate next) =>
+app.Use((HttpContext context, RequestDelegate next) =>
 
-//{
-//    if (context.Request.Headers["username"] == "mahendra")
-//    {
-//        return context(next);
-//    }
-//    else
-//    {
-//        return HttpResponse.ok(401);
-//    }
-//});
+{
+    if (context.Request.Headers["username"] == "mahendra")
+    {
+        //return context.Response.WriteAsync("unauthorised user");
+        return next(context);
+    }
+    else
+    {
+         context.Response.StatusCode = 401;
+        return context.Response.WriteAsync("unauthorised user");
+    }
+});
 
 //app.UseMiddleware((HttpContext context, RequestDelegate next) =>
 
@@ -65,8 +67,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
-
 
 app.UseAuthorization();
 
