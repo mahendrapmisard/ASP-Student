@@ -79,18 +79,20 @@ if (app.Environment.IsDevelopment())
 //{
 //    c.SwaggerEndpoint("/openapi/v1.json", "My API V1");
 //});
-app.UseSwaggerUI();
+
 app.UseSwagger();
 
-app.Logger.LogInformation("app started");
+app.UseSwaggerUI();
 
-app.Logger.LogCritical("critical msg ");
+//app.Logger.LogInformation("app started");
 
-app.Logger.LogDebug("debug msg");
+//app.Logger.LogCritical("critical msg ");
 
-app.Logger.LogError("error msg");
+//app.Logger.LogDebug("debug msg");
 
-app.Logger.LogWarning("warning msg");
+//app.Logger.LogError("error msg");
+
+//app.Logger.LogWarning("warning msg");
 
 app.UseHttpsRedirection();
 
