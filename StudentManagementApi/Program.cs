@@ -19,7 +19,7 @@ builder.Services.AddOpenApi();
 
 
 builder.Services.AddEndpointsApiExplorer();
-//builder.Services.;
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
@@ -39,20 +39,20 @@ var app = builder.Build();
 //    }
 //});
 
-app.Use((HttpContext context, RequestDelegate next) =>
+//app.Use((HttpContext context, RequestDelegate next) =>
 
-{
-    if (context.Request.Headers["password"] == "Mahendra123!")
-    {
-        //return context.Response.WriteAsync("unauthorised user");
-        return next(context);
-    }
-    else
-    {
-        context.Response.StatusCode = 401;
-        return context.Response.WriteAsync("unauthorised user");
-    }
-});
+//{
+//    if (context.Request.Headers["password"] == "Mahendra123!")
+//    {
+//        //return context.Response.WriteAsync("unauthorised user");
+//        return next(context);
+//    }
+//    else
+//    {
+//        context.Response.StatusCode = 401;
+//        return context.Response.WriteAsync("unauthorised user");
+//    }
+//});
 
 //app.UseMiddleware((HttpContext context, RequestDelegate next) =>
 
@@ -73,13 +73,12 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 
+//https://localhost:7083/swagger/index.html
+}
     app.UseSwaggerUI(c =>
     {
         c.SwaggerEndpoint("/openapi/v1.json", "My API V1");
     });
-
-//https://localhost:7083/swagger/index.html
-}
 
 app.Logger.LogInformation("app started");
 
