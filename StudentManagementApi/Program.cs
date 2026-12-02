@@ -13,13 +13,13 @@ builder.Services.AddScoped<IStudentRepository, StudentRepository>();
 
 builder.Services.AddScoped<IStudentService, StudentService>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
 
 
 
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
@@ -69,12 +69,12 @@ var app = builder.Build();
 
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
+//if (app.Environment.IsDevelopment())
+//{
+//    app.MapOpenApi();
 
 //https://localhost:7083/swagger/index.html
-}
+//}
 //app.UseSwaggerUI(c =>
 //{
 //    c.SwaggerEndpoint("/openapi/v1.json", "My API V1");
@@ -82,7 +82,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseSwagger();
 
-app.UseSwaggerUI();
+//app.UseSwaggerUI();
+
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("./v1/swagger.json", "StudentManagementApi v1");
+});
 
 //app.Logger.LogInformation("app started");
 
