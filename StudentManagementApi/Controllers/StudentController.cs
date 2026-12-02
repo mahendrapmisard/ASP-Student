@@ -125,6 +125,8 @@ namespace StudentManagementApi.Controllers
             return Ok(students.ToResponseDto());
         }
 
+        
+
         [HttpGet]
         [Route("GetStudentsById/{id:int}")]
         //https://localhost:7083/api/students/GetStudentsById/2
@@ -147,6 +149,7 @@ namespace StudentManagementApi.Controllers
             [FromQuery] string name,
             [FromQuery] int age)
         {
+            _loggercontroller.LogInformation("get students using from query");
             return Ok(new { Name = name, Age = age });
         }
 
@@ -157,6 +160,7 @@ namespace StudentManagementApi.Controllers
             [FromHeader(Name = "Name")] string name,
             [FromHeader(Name = "Course")] string course)
         {
+            _loggercontroller.LogInformation("get using from header");
             return Ok(new { Name = name, Course = course });
         }
 
