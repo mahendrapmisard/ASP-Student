@@ -19,7 +19,7 @@ builder.Services.AddScoped<IStudentService, StudentService>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-//builder.Services.AddOpenApi();
+builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
@@ -76,13 +76,15 @@ var app = builder.Build();
 //https://localhost:7083/swagger/index.html
 //}
 
+app.UseSwagger();
 
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/openapi/v1.json", "My API V1");
 });
 
-app.UseSwagger();
+
+app.MapOpenApi();
 
 //app.UseSwaggerUI();
 
