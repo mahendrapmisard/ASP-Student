@@ -75,10 +75,12 @@ var app = builder.Build();
 
 //https://localhost:7083/swagger/index.html
 //}
-//app.UseSwaggerUI(c =>
-//{
-//    c.SwaggerEndpoint("/openapi/v1.json", "My API V1");
-//});
+
+
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/openapi/v1.json", "My API V1");
+});
 
 app.UseSwagger();
 
@@ -89,13 +91,13 @@ app.UseSwagger();
 //    c.SwaggerEndpoint("./v1/swagger.json", "StudentManagementApi v1");
 //});
 
-app.UseSwaggerUI(options =>
-{
-    options.SwaggerEndpoint(
-        "/swagger/v1/swagger.json",
-        "StudentManagementApi v1"
-    );
-});
+//app.UseSwaggerUI(options =>
+//{
+//    options.SwaggerEndpoint(
+//        "/swagger/v1/swagger.json",
+//        "StudentManagementApi v1"
+//    );
+//});
 
 //app.Logger.LogInformation("app started");
 
