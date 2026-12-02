@@ -24,17 +24,32 @@ builder.Services.AddEndpointsApiExplorer();
 var app = builder.Build();
 
 
+//app.Use((HttpContext context, RequestDelegate next) =>
+
+//{
+//    if (context.Request.Headers["username"] == "mahendra")
+//    {
+//        //return context.Response.WriteAsync("unauthorised user");
+//        return next(context);
+//    }
+//    else
+//    {
+//         context.Response.StatusCode = 401;
+//        return context.Response.WriteAsync("unauthorised user");
+//    }
+//});
+
 app.Use((HttpContext context, RequestDelegate next) =>
 
 {
-    if (context.Request.Headers["username"] == "mahendra")
+    if (context.Request.Headers["password"] == "Mahendra123!")
     {
         //return context.Response.WriteAsync("unauthorised user");
         return next(context);
     }
     else
     {
-         context.Response.StatusCode = 401;
+        context.Response.StatusCode = 401;
         return context.Response.WriteAsync("unauthorised user");
     }
 });
@@ -65,6 +80,16 @@ if (app.Environment.IsDevelopment())
 
 //https://localhost:7083/swagger/index.html
 }
+
+app.Logger.LogInformation("app started");
+
+app.Logger.LogCritical("critical msg ");
+
+app.Logger.LogDebug("debug msg");
+
+app.Logger.LogError("error msg");
+
+app.Logger.LogWarning("warning msg");
 
 app.UseHttpsRedirection();
 

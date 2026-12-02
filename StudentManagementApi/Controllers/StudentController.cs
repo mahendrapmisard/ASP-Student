@@ -92,6 +92,8 @@ using Microsoft.AspNetCore.Mvc;
 using StudentManagementApi.Models;
 using StudentManagementApi.Services;
 
+
+
 namespace StudentManagementApi.Controllers
 {
     [ApiController]
@@ -100,9 +102,14 @@ namespace StudentManagementApi.Controllers
     {
         private readonly IStudentService _studentService;
 
-        public StudentController(IStudentService studentService)
+        private readonly ILogger<StudentController> _loggercontroller;
+
+
+
+        public StudentController(IStudentService studentService, ILogger<StudentController> loggercontroller)
         {
             _studentService = studentService;
+            _loggercontroller = loggercontroller;
         }
 
         // GET
@@ -112,7 +119,9 @@ namespace StudentManagementApi.Controllers
         //https://localhost:7083/api/students/GetAllStudents
         public IActionResult GetAllStudents()
         {
+            _loggercontroller.LogInformation("before the service call");
             var students = _studentService.GetAllStudents();
+            _loggercontroller.LogInformation("getting students is successfull");
             return Ok(students.ToResponseDto());
         }
 
@@ -122,11 +131,12 @@ namespace StudentManagementApi.Controllers
         public IActionResult GetStudentsById([FromRoute] int id)
         {
             var student = _studentService.GetStudentById(id);
-
+            _loggercontroller.LogInformation("getting students by id before the service call");
             if (student == null)
                 return NotFound("Student not found");
-
+            _loggercontroller.LogInformation("getting students by id is successfull");
             return Ok(student);
+
         }
 
 
