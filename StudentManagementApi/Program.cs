@@ -84,9 +84,17 @@ app.UseSwagger();
 
 //app.UseSwaggerUI();
 
-app.UseSwaggerUI(c =>
+//app.UseSwaggerUI(c =>
+//{
+//    c.SwaggerEndpoint("./v1/swagger.json", "StudentManagementApi v1");
+//});
+
+app.UseSwaggerUI(options =>
 {
-    c.SwaggerEndpoint("./v1/swagger.json", "StudentManagementApi v1");
+    options.SwaggerEndpoint(
+        "/swagger/v1/swagger.json",
+        "StudentManagementApi v1"
+    );
 });
 
 //app.Logger.LogInformation("app started");
