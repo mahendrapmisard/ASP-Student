@@ -75,10 +75,12 @@ if (app.Environment.IsDevelopment())
 
 //https://localhost:7083/swagger/index.html
 }
-    app.UseSwaggerUI(c =>
-    {
-        c.SwaggerEndpoint("/openapi/v1.json", "My API V1");
-    });
+//app.UseSwaggerUI(c =>
+//{
+//    c.SwaggerEndpoint("/openapi/v1.json", "My API V1");
+//});
+app.UseSwaggerUI();
+app.UseSwagger();
 
 app.Logger.LogInformation("app started");
 
