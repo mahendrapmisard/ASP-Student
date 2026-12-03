@@ -6,7 +6,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
+
+//builder.Services.AddControllers();
+
 builder.Services.AddControllers();
+
 
 
 builder.Services.AddScoped<IStudentRepository, StudentRepository>();
@@ -20,6 +24,7 @@ builder.Services.AddScoped<IStudentService, StudentService>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddOpenApi();
+
 
 var app = builder.Build();
 

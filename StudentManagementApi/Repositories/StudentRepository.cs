@@ -8,8 +8,8 @@ namespace StudentManagementApi.Repositories
         private static List<Student> students = new List<Student>
         {
             new Student { Id = 1, Name = "Mahendra", Age = 24, Course = "CSharp" },
-            new Student { Id = 2, Name = "Madan", Age = 25, Course = "SQL" },
-            new Student { Id = 3, Name = "Giri", Age = 23, Course = "Angular" }
+            new Student { Id = 2, Name = "Giri", Age = 25, Course = "SQL" },
+            new Student { Id = 3, Name = "vishwa", Age = 23, Course = "Angular" }
         };
 
         public List<Student> GetAll()
