@@ -29,6 +29,63 @@ builder.Services.AddOpenApi();
 var app = builder.Build();
 
 
+app.UseSwagger();
+
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/openapi/v1.json", "My API V1");
+});
+
+
+app.Use((HttpContext context, RequestDelegate next) => 
+{
+    var user = context.User;
+
+    var herderss = context.Request.Headers;
+    var isauthenticated = user.Identity.IsAuthenticated;
+
+
+    return next(context);
+});
+
+app.MapOpenApi();
+
+
+
+//app.UseSwaggerUI();
+
+//app.UseSwaggerUI(c =>
+//{
+//    c.SwaggerEndpoint("./v1/swagger.json", "StudentManagementApi v1");
+//});
+
+//app.UseSwaggerUI(options =>
+//{
+//    options.SwaggerEndpoint(
+//        "/swagger/v1/swagger.json",
+//        "StudentManagementApi v1"
+//    );
+//});
+
+//app.Logger.LogInformation("app started");
+
+//app.Logger.LogCritical("critical msg ");
+
+//app.Logger.LogDebug("debug msg");
+
+//app.Logger.LogError("error msg");
+
+//app.Logger.LogWarning("warning msg");
+
+app.UseHttpsRedirection();
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
+
+
 //app.Use((HttpContext context, RequestDelegate next) =>
 
 //{
@@ -80,46 +137,3 @@ var app = builder.Build();
 
 //https://localhost:7083/swagger/index.html
 //}
-
-app.UseSwagger();
-
-app.UseSwaggerUI(c =>
-{
-    c.SwaggerEndpoint("/openapi/v1.json", "My API V1");
-});
-
-
-app.MapOpenApi();
-
-//app.UseSwaggerUI();
-
-//app.UseSwaggerUI(c =>
-//{
-//    c.SwaggerEndpoint("./v1/swagger.json", "StudentManagementApi v1");
-//});
-
-//app.UseSwaggerUI(options =>
-//{
-//    options.SwaggerEndpoint(
-//        "/swagger/v1/swagger.json",
-//        "StudentManagementApi v1"
-//    );
-//});
-
-//app.Logger.LogInformation("app started");
-
-//app.Logger.LogCritical("critical msg ");
-
-//app.Logger.LogDebug("debug msg");
-
-//app.Logger.LogError("error msg");
-
-//app.Logger.LogWarning("warning msg");
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
