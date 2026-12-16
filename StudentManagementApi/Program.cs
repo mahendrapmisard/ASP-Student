@@ -1,3 +1,7 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
+using StudentManagementApi.Interfaces;
+using StudentManagementApi.Middleware;
 using StudentManagementApi.Repositories;
 using StudentManagementApi.Services;
 
@@ -9,14 +13,45 @@ var builder = WebApplication.CreateBuilder(args);
 
 //builder.Services.AddControllers();
 
+
+//builder.Services.AddAuthentication().AddCookie();
+
 builder.Services.AddControllers();
 
+//builder.Services.AddAuthorization();
 
 
+builder.Services.AddAuthentication(
+    CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.Cookie.Name = ".AspNetCore.Cookies";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+        options.SlidingExpiration = true;
+    });
+
+// Require authentication for all endpoints by default
+builder.Services.AddAuthorization(options =>
+{
+    options.FallbackPolicy = new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build();
+});
+
+
+builder.Services.AddScoped<IAuthenticationCookieService, AuthenticationCookieService>();
 builder.Services.AddScoped<IStudentRepository, StudentRepository>();
+builder.Services.AddScoped<IAuthRepository, AuthRepository>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+
 
 builder.Services.AddScoped<IStudentService, StudentService>();
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
+
 
 
 
@@ -28,6 +63,7 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
+app.UseHttpsRedirection();
 
 app.UseSwagger();
 
@@ -37,16 +73,25 @@ app.UseSwaggerUI(c =>
 });
 
 
-app.Use((HttpContext context, RequestDelegate next) => 
-{
-    var user = context.User;
+app.UseAuthentication();
 
-    var herderss = context.Request.Headers;
-    var isauthenticated = user.Identity.IsAuthenticated;
+//app.UseWhen(
+//    (context) => context.User.Identity?.IsAuthenticated != true,
+//    app => {
+//        app.UseMiddleware<CustomAutenticationMiddleware>();
+//    });
+
+//small middleware condition
+//app.Use((HttpContext context, RequestDelegate next) => 
+//{
+//    var user = context.User;
+
+//    var herderss = context.Request.Headers;
+//    var isauthenticated = user.Identity.IsAuthenticated;
 
 
-    return next(context);
-});
+//    return next(context);
+//});
 
 app.MapOpenApi();
 

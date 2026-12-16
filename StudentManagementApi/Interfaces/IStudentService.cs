@@ -1,7 +1,6 @@
-﻿
-using StudentManagementApi.Models;
+﻿using StudentManagementApi.Models;
 
-namespace StudentManagementApi.Services
+namespace StudentManagementApi.Interfaces
 {
     public interface IStudentService
     {
