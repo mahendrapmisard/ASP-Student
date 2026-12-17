@@ -85,14 +85,13 @@
 //    }
 //}
 
-using StudentManagementApi.DTOs;
-using StudentManagementApi.Mappings;
-
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using StudentManagementApi.Models;
-
 using Microsoft.Extensions.Logging;
+using StudentManagementApi.DTOs;
 using StudentManagementApi.Interfaces;
+using StudentManagementApi.Mappings;
+using StudentManagementApi.Models;
 
 
 
@@ -115,7 +114,7 @@ namespace StudentManagementApi.Controllers
         }
 
         // GET
-
+        [Authorize(Roles = "Employee")]
         [HttpGet]
         [Route("GetAllStudents")]
         //https://localhost:7083/api/students/GetAllStudents
@@ -127,8 +126,8 @@ namespace StudentManagementApi.Controllers
             return Ok(students.ToResponseDto());
         }
 
-        
 
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         [Route("GetStudentsById/{id:int}")]
         //https://localhost:7083/api/students/GetStudentsById/2
@@ -168,7 +167,7 @@ namespace StudentManagementApi.Controllers
 
 
         // POST - Different ways of receiving data
-
+        //[Authorize(Roles = "Admin")]
         [HttpPost]
         [Route("AddStudentFromBody")]
         public IActionResult AddStudentFromBody([FromBody] CreateStudentDto dto)
